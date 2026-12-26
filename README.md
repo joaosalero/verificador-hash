@@ -1,5 +1,7 @@
 # Verificador Hash
 
+🌐 **Português (pt-BR)** | [English](README.en.md) | [Español](README.es.md)
+
 Aplicativo local para cálculo, comparação, higienização de metadados (PDF, imagens e documentos Office/OpenDocument) e catalogação privada de evidências digitais.
 
 ## Principais recursos
