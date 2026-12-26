@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verificador-hash"
+version = "2.3.0"
+description = "Integridade de arquivos, catálogo local privado (14 hashes, cadeia HMAC-SHA-256, Windows DPAPI, certificados .hash.json) e remoção rápida de metadados pré-hash (PDF, imagens e Office/ODF)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [
+    { name = "João Salero" },
+]
+keywords = [
+    "hash",
+    "sha256",
+    "digital-evidence",
+    "integrity",
+    "hmac",
+    "dpapi",
+    "privacy",
+    "metadata-remover",
+    "pdf",
+    "tkinter",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Legal Industry",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pdf = [
+    "pypdf>=6.21.3",
+    "reportlab>=5.1.3",
+]
+images = [
+    "pillow>=11.0",
+]
+all = [
+    "pypdf>=6.21.3",
+    "reportlab>=5.1.3",
+    "pillow>=11.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+    "pip-audit>=2.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/joaosalero/verificador-hash"
+Repository = "https://github.com/joaosalero/verificador-hash"
+Issues = "https://github.com/joaosalero/verificador-hash/issues"
+Changelog = "https://github.com/joaosalero/verificador-hash/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/joaosalero/verificador-hash/blob/main/docs/guia-de-uso.md"
+
+[project.scripts]
+verificador-hash = "verificador_hash.cli:main"
+
+[project.gui-scripts]
+verificador-hash-gui = "verificador_hash.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"verificador_hash" = ["assets/*.ico"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+ignore = ["TRY004"]
